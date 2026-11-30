@@ -720,7 +720,7 @@
             "date": "2026-09-09",
             "inferred": false,
             "material": "PLA",
-            "model": "vape_pen_holder",
+            "model": "caterpillar_pen_holder",
             "note_id": "chat-20260909-1025",
             "outcome": "ok",
             "parts": [
@@ -743,7 +743,7 @@
       "docstring": "Overlapping ellipsoids in 3D, the way ``dome_cluster`` overlaps half-ellipsoids in a plane.\n\nExample:\n    neck = ball_chain(((0, 0, 10, 10), (0, -6, 20, 8.5), (0, -10, 29, 7)), squash=1.1)",
       "example": "neck = ball_chain(((0, 0, 10, 10), (0, -6, 20, 8.5), (0, -10, 29, 7)), squash=1.1)",
       "used_by": [
-        "models/vape_pen_holder/model.py"
+        "models/caterpillar_pen_holder/model.py"
       ],
       "import": "from lib.form.blobs import ball_chain"
     },
@@ -808,7 +808,7 @@
             "date": "2026-09-09",
             "inferred": false,
             "material": "PLA",
-            "model": "vape_pen_holder",
+            "model": "caterpillar_pen_holder",
             "note_id": "chat-20260909-1025",
             "outcome": "ok",
             "parts": [
@@ -831,7 +831,7 @@
       "docstring": "Example:\nplate = extrude(blob_outline(((0, 0, 30), (25, 10, 20), (-20, 15, 18)), smooth_r=6), amount=3)",
       "example": "plate = extrude(blob_outline(((0, 0, 30), (25, 10, 20), (-20, 15, 18)), smooth_r=6), amount=3)",
       "used_by": [
-        "models/vape_pen_holder/model.py"
+        "models/caterpillar_pen_holder/model.py"
       ],
       "import": "from lib.form.outline import blob_outline"
     },
@@ -1089,7 +1089,7 @@
             "date": "2026-09-09",
             "inferred": false,
             "material": "PLA",
-            "model": "vape_pen_holder",
+            "model": "caterpillar_pen_holder",
             "note_id": "chat-20260909-1025",
             "outcome": "ok",
             "parts": [
@@ -1112,7 +1112,7 @@
       "docstring": "A body that follows a line instead of a list of coordinates.\n\nStepping at equal ARC length is the point: sampling a spline by its own parameter bunches the\nsegments up on the straight runs and stretches them thin round the corners, which on a creature\nreads immediately as a mistake.  Radii interpolate head to tail over the same steps.\n\nExample:\n    body = dome_chain(((0, 0), (20, -12), (44, -6)), count=9, r_head=11, r_tail=4, squash=1.5)",
       "example": "body = dome_chain(((0, 0), (20, -12), (44, -6)), count=9, r_head=11, r_tail=4, squash=1.5)",
       "used_by": [
-        "models/vape_pen_holder/model.py"
+        "models/caterpillar_pen_holder/model.py"
       ],
       "import": "from lib.form.blobs import dome_chain"
     },
@@ -1347,7 +1347,7 @@
             "date": "2026-09-09",
             "inferred": false,
             "material": "PLA",
-            "model": "vape_pen_holder",
+            "model": "caterpillar_pen_holder",
             "note_id": "chat-20260909-1025",
             "outcome": "ok",
             "parts": [
@@ -1370,8 +1370,8 @@
       "docstring": "``count`` radial bars, trimmed to the outer ``depth`` of ``reference`` (or ``shape``), are cut\nfrom the shape, so the flute floor follows the body profile at constant depth.  Sharp-edged: no fillets.  Shell FIRST, then flute the shell with the solid as\n``reference`` (offsetting a fluted solid is slow and often invalid); the wall under a flute is\nthen ``wall - depth``, so keep that >= 0.8 unless the part prints in spiral (vase) mode.\n\nExample:\n    solid = revolved_body(profile)\n    vase = flutes(shell_open_top(solid, wall=2.0), count=20, width=3, depth=1.2, z_from=5, reference=solid)",
       "example": "solid = revolved_body(profile)\nvase = flutes(shell_open_top(solid, wall=2.0), count=20, width=3, depth=1.2, z_from=5, reference=solid)",
       "used_by": [
-        "models/ribbed_vase/model.py",
-        "models/vape_pen_holder/model.py"
+        "models/caterpillar_pen_holder/model.py",
+        "models/ribbed_vase/model.py"
       ],
       "import": "from lib.form.surface import flutes"
     },
@@ -1721,7 +1721,7 @@
             "date": "2026-09-09",
             "inferred": false,
             "material": "PLA",
-            "model": "vape_pen_holder",
+            "model": "caterpillar_pen_holder",
             "note_id": "chat-20260909-1025",
             "outcome": "ok",
             "parts": [
@@ -1744,8 +1744,8 @@
       "docstring": "The profile's last point is the top rim radius; the top is closed flat.  ``shell_open_top``\nhollows it; ``flutes`` (with this solid as ``reference``) ribs the shell.\n\nExample:\n    solid = revolved_body(((30, 0), (34, 30), (26, 80), (30, 100)))\n    vase = flutes(shell_open_top(solid, wall=2.0), count=20, reference=solid)",
       "example": "solid = revolved_body(((30, 0), (34, 30), (26, 80), (30, 100)))\nvase = flutes(shell_open_top(solid, wall=2.0), count=20, reference=solid)",
       "used_by": [
-        "models/ribbed_vase/model.py",
-        "models/vape_pen_holder/model.py"
+        "models/caterpillar_pen_holder/model.py",
+        "models/ribbed_vase/model.py"
       ],
       "import": "from lib.form.revolved import revolved_body"
     },
@@ -2016,7 +2016,7 @@
             "date": "2026-09-09",
             "inferred": false,
             "material": "PLA",
-            "model": "vape_pen_holder",
+            "model": "caterpillar_pen_holder",
             "note_id": "chat-20260909-1025",
             "outcome": "ok",
             "parts": [
@@ -2039,7 +2039,7 @@
       "docstring": "Studs on any surface, found by ray casting rather than by solving the surface analytically.\n\nThe point of casting instead of computing is that the same call decorates a body of revolution,\na dome cluster or a boxy part: aim a ray at the feature and the stud lands flat on whatever is\nthere, tilted with the surface.  Sink each one (``embed``) \u2014 a flat-based dome resting on a\nconvex surface touches it at exactly one point, and one point is not a union.\n\nExample:\n    cap = revolved_body(profile)\n    spots = surface_studs(cap, [((x, y, 60), (0, 0, -1)) for x, y in dots], radius=2.4)",
       "example": "cap = revolved_body(profile)\nspots = surface_studs(cap, [((x, y, 60), (0, 0, -1)) for x, y in dots], radius=2.4)",
       "used_by": [
-        "models/vape_pen_holder/model.py"
+        "models/caterpillar_pen_holder/model.py"
       ],
       "import": "from lib.form.blobs import surface_studs"
     },
@@ -5265,7 +5265,7 @@
             "date": "2026-09-09",
             "inferred": false,
             "material": "PLA",
-            "model": "vape_pen_holder",
+            "model": "caterpillar_pen_holder",
             "note_id": "chat-20260909-1025",
             "outcome": "ok",
             "parts": [
@@ -5288,12 +5288,12 @@
       "docstring": "Example:\nbody = body - [loc * rubber_foot_recess(10) for loc in GridLocations(80, 50, 2, 2)]",
       "example": "body = body - [loc * rubber_foot_recess(10) for loc in GridLocations(80, 50, 2, 2)]",
       "used_by": [
+        "models/caterpillar_pen_holder/model.py",
         "models/cloud_pi_holder/model.py",
         "models/couch_remote_caddy/model.py",
         "models/diptyque_discovery_stand/model.py",
         "models/fold_stand/model.py",
-        "models/pi5_fan_case/model.py",
-        "models/vape_pen_holder/model.py"
+        "models/pi5_fan_case/model.py"
       ],
       "import": "from lib.primitives.feet import rubber_foot_recess"
     },
@@ -5479,7 +5479,7 @@
             "date": "2026-09-09",
             "inferred": false,
             "material": "PLA",
-            "model": "vape_pen_holder",
+            "model": "caterpillar_pen_holder",
             "note_id": "chat-20260909-1025",
             "outcome": "ok",
             "parts": [
@@ -5502,8 +5502,8 @@
       "docstring": "Sockets on a ``count`` x ``rows`` grid centred on the origin, rims in the z=0 plane.\n\nSubtract from a body whose top face is at ``top_z``::\n\n    block = block - Pos(x, y, top_z) * socket_array(...)\n\nThe wall left between two sockets is ``pitch - bore_d - clearance``; keep it at 2 mm or more\n(5 perimeters at a 0.4 nozzle) for anything that gets pushed sideways.\n\nExample:\n    holder = block - Pos(0, 0, block_h) * socket_array(11.0, depth=22, count=2, pitch=26)",
       "example": "holder = block - Pos(0, 0, block_h) * socket_array(11.0, depth=22, count=2, pitch=26)",
       "used_by": [
-        "models/diptyque_discovery_stand/model.py",
-        "models/vape_pen_holder/model.py"
+        "models/caterpillar_pen_holder/model.py",
+        "models/diptyque_discovery_stand/model.py"
       ],
       "import": "from lib.primitives.socket_array import socket_array"
     },
@@ -5753,6 +5753,20 @@
       ],
       "golden": true
     },
+    "caterpillar_pen_holder": {
+      "path": "models/caterpillar_pen_holder",
+      "components": [
+        "form.ball_chain",
+        "form.blob_outline",
+        "form.dome_chain",
+        "form.flutes",
+        "form.revolved_body",
+        "form.surface_studs",
+        "primitives.rubber_foot_recess",
+        "primitives.socket_array"
+      ],
+      "golden": true
+    },
     "cloud_pi_holder": {
       "path": "models/cloud_pi_holder",
       "components": [
@@ -5864,20 +5878,6 @@
         "form.flutes",
         "form.revolved_body",
         "form.shell_open_top"
-      ],
-      "golden": true
-    },
-    "vape_pen_holder": {
-      "path": "models/vape_pen_holder",
-      "components": [
-        "form.ball_chain",
-        "form.blob_outline",
-        "form.dome_chain",
-        "form.flutes",
-        "form.revolved_body",
-        "form.surface_studs",
-        "primitives.rubber_foot_recess",
-        "primitives.socket_array"
       ],
       "golden": true
     }

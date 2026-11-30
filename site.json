@@ -9,9 +9,10 @@
     "bag_clip",
     "flex_carabiner",
     "cable_comb",
-    "vape_pen_holder",
+    "caterpillar_pen_holder",
     "cloud_pi_holder",
     "ribbed_vase",
+    "diptyque_discovery_stand",
     "pi5_fan_case",
     "esp32_devkit_case",
     "drain_system",
@@ -19,8 +20,8 @@
     "bistable_coupon"
   ],
   "models": {
-    "vape_pen_holder": {
-      "title": "Caterpillar pen stand",
+    "caterpillar_pen_holder": {
+      "title": "Caterpillar pen holder",
       "kind": "Desk & decor",
       "tagline": "A caterpillar curling round three mushroom cups that hold a slim pen and two spare cartridges upright.",
       "story": "Sized to the pen, not the other way round: each cup is bored to the measured barrel with a lattice sleeve, and the caterpillar's body doubles as the weighted base. Printed in PLA and in daily use."
@@ -90,6 +91,12 @@
       "kind": "Desk & decor",
       "tagline": "Rows of compliant fingers that grip whatever you push into them: desk leads in one, screwdrivers and markers in the other.",
       "story": "The same library component at two sizes. Each finger spreads to take the object and closes round it, so a 3 mm audio lead and an 8 mm power lead sit in the same comb. Keyholes on the back for screws, and slots for a cable tie round a table leg."
+    },
+    "diptyque_discovery_stand": {
+      "title": "Fragrance discovery-set stand",
+      "kind": "Desk & decor",
+      "tagline": "A garden-themed display for a Diptyque discovery set: every bottle on its own pedestal, rising round a little pond.",
+      "story": "One piece, curved like an amphitheatre. The 1.5 ml testers sit low at the ends, the cuboid bottles step up across the front and the 12 cm cylinders stand on fluted columns at the back, so every label stays readable. Each bottle drops into a shallow recess that just locates it."
     }
   },
   "faq": [

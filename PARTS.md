@@ -1032,9 +1032,9 @@ Negative (subtract me) shallow recess to locate a stick-on rubber foot; top face
 - **returns:** `Part`  
 - **tags:** foot, negative, pocket, recess, rubber  
 - **validated in:** PLA  
-- **field-validated:** PLA (vape_pen_holder 2026-09-09)  
+- **field-validated:** PLA (caterpillar_pen_holder 2026-09-09)  
 - **orientation:** any  
-- **used by:** models/cloud_pi_holder/model.py, models/couch_remote_caddy/model.py, models/diptyque_discovery_stand/model.py, models/fold_stand/model.py, models/pi5_fan_case/model.py, models/vape_pen_holder/model.py  
+- **used by:** models/caterpillar_pen_holder/model.py, models/cloud_pi_holder/model.py, models/couch_remote_caddy/model.py, models/diptyque_discovery_stand/model.py, models/fold_stand/model.py, models/pi5_fan_case/model.py  
 
 | param | type | units | default | description |
 |---|---|---|---|---|
@@ -1080,10 +1080,10 @@ Negative (subtract me): row or grid of blind cylindrical sockets with chamfered 
 - **returns:** `Part`  
 - **tags:** bore, cylindrical, holder, negative, pen, pocket, rack, socket, tool  
 - **validated in:** UNVALIDATED  
-- **field-validated:** PLA (vape_pen_holder 2026-09-09)  
+- **field-validated:** PLA (caterpillar_pen_holder 2026-09-09)  
 - **orientation:** bores vertical (axis along Z), rims up: the lead-in cone is a 45 deg overhang and each bore floor is an up-facing floor, so nothing needs support  
 - **notes:** UNVALIDATED: no test print yet. Clearance is added to the DIAMETER, not per side. Leave vent_d at 0 for anything that can leak — a vent under the pocket drips onto the desk.  
-- **used by:** models/diptyque_discovery_stand/model.py, models/vape_pen_holder/model.py  
+- **used by:** models/caterpillar_pen_holder/model.py, models/diptyque_discovery_stand/model.py  
 
 | param | type | units | default | description |
 |---|---|---|---|---|
@@ -1233,10 +1233,10 @@ Chain of overlapping ellipsoids at given (x, y, z, r): the part of a creature th
 - **returns:** `Part`  
 - **tags:** blob, chain, creature, ellipsoid, form, neck, organic, reared, segments, tentacle, toy  
 - **validated in:** UNVALIDATED  
-- **field-validated:** PLA (vape_pen_holder 2026-09-09)  
+- **field-validated:** PLA (caterpillar_pen_holder 2026-09-09)  
 - **orientation:** a ball floating free is a 90 deg overhang all round its underside: every ball must sit ON something — the one below it, or a body it is half sunk into — and a rearing chain must lean IN as it rises, never out  
 - **notes:** UNVALIDATED. This is the one blob primitive that can print unsupported nonsense, so check the overhang number after using it, not just the fit.  
-- **used by:** models/vape_pen_holder/model.py  
+- **used by:** models/caterpillar_pen_holder/model.py  
 
 | param | type | units | default | description |
 |---|---|---|---|---|
@@ -1255,10 +1255,10 @@ Smoothed union of circles as a sketch (blob / pebble / organic plate outline).
 - **returns:** `Sketch`  
 - **tags:** blob, form, organic, outline, pebble, plate, sketch, tray, union  
 - **validated in:** UNVALIDATED  
-- **field-validated:** PLA (vape_pen_holder 2026-09-09)  
+- **field-validated:** PLA (caterpillar_pen_holder 2026-09-09)  
 - **orientation:** any (2D outline)  
 - **notes:** UNVALIDATED  
-- **used by:** models/vape_pen_holder/model.py  
+- **used by:** models/caterpillar_pen_holder/model.py  
 
 | param | type | units | default | description |
 |---|---|---|---|---|
@@ -1326,10 +1326,10 @@ Chain of overlapping domes stepped along a spline path at equal spacing, taperin
 - **returns:** `Part`  
 - **tags:** blob, caterpillar, chain, creature, dome, form, organic, path, segments, snake, taper, toy  
 - **validated in:** UNVALIDATED  
-- **field-validated:** PLA (vape_pen_holder 2026-09-09)  
+- **field-validated:** PLA (caterpillar_pen_holder 2026-09-09)  
 - **orientation:** flat faces down: an upper half-ellipsoid has no down-facing surface, so any squash >= 1 needs no support  
 - **notes:** UNVALIDATED. Neighbours only fuse where they OVERLAP, and the spacing is the path length over count-1: a long path with few segments gives a row of separate beads. Rule of thumb, keep count above path_length / r_tail.  
-- **used by:** models/vape_pen_holder/model.py  
+- **used by:** models/caterpillar_pen_holder/model.py  
 
 | param | type | units | default | description |
 |---|---|---|---|---|
@@ -1396,10 +1396,10 @@ Cut vertical flutes into (or raise ribs on) the outer surface of any body, follo
 - **returns:** `Part`  
 - **tags:** flutes, fluting, form, grooves, polar, ribs, ridges, texture, vase  
 - **validated in:** UNVALIDATED  
-- **field-validated:** PLA (vape_pen_holder 2026-09-09)  
+- **field-validated:** PLA (caterpillar_pen_holder 2026-09-09)  
 - **orientation:** axis vertical, base on the bed  
 - **notes:** UNVALIDATED: no test print yet; keep flute depth <= wall - 0.8 unless shelled afterwards  
-- **used by:** models/ribbed_vase/model.py, models/vape_pen_holder/model.py  
+- **used by:** models/caterpillar_pen_holder/model.py, models/ribbed_vase/model.py  
 
 | param | type | units | default | description |
 |---|---|---|---|---|
@@ -1505,10 +1505,10 @@ Solid of revolution about Z from an (r, z) profile, spline-smoothed by default, 
 - **returns:** `Part`  
 - **tags:** bowl, form, lamp, lathe, organic, planter, profile, revolve, spline, vase  
 - **validated in:** UNVALIDATED  
-- **field-validated:** PLA (vape_pen_holder 2026-09-09)  
+- **field-validated:** PLA (caterpillar_pen_holder 2026-09-09)  
 - **orientation:** axis vertical, base on the bed  
 - **notes:** UNVALIDATED: no test print yet; designed for spiral (vase) mode or 2-4 perimeters  
-- **used by:** models/ribbed_vase/model.py, models/vape_pen_holder/model.py  
+- **used by:** models/caterpillar_pen_holder/model.py, models/ribbed_vase/model.py  
 
 | param | type | units | default | description |
 |---|---|---|---|---|
@@ -1595,10 +1595,10 @@ Domes seated where each ray first meets a body's surface, aligned with the local
 - **returns:** `Part`  
 - **tags:** blob, bumps, dots, form, organic, rivets, spots, studs, surface, texture  
 - **validated in:** UNVALIDATED  
-- **field-validated:** PLA (vape_pen_holder 2026-09-09)  
+- **field-validated:** PLA (caterpillar_pen_holder 2026-09-09)  
 - **orientation:** a stud on a down-facing surface is an unsupported overhang; keep them on upward and sideways faces  
 - **notes:** UNVALIDATED. A ray that misses the body is skipped silently, so check the stud count against the ray count when a spot goes missing.  
-- **used by:** models/vape_pen_holder/model.py  
+- **used by:** models/caterpillar_pen_holder/model.py  
 
 | param | type | units | default | description |
 |---|---|---|---|---|
@@ -1752,6 +1752,7 @@ vase = twist(wavy_circle(35, 4, 10), height=150, angle=120)
 | `bag_clip` | `fasteners.magnet_pocket`, `mechanisms.living_hinge_web`, `mechanisms.snap_groove`, `mechanisms.snap_ridge`, `primitives.finger_notch` | yes |
 | `bistable_coupon` | `mechanisms.bistable_beam_pair` | yes |
 | `cable_comb` | `mechanisms.flex_fingers`, `primitives.keyhole_hanger`, `primitives.zip_tie_slot` | yes |
+| `caterpillar_pen_holder` | `form.ball_chain`, `form.blob_outline`, `form.dome_chain`, `form.flutes`, `form.revolved_body`, `form.surface_studs`, `primitives.rubber_foot_recess`, `primitives.socket_array` | yes |
 | `cloud_pi_holder` | `fasteners.heat_set_boss`, `form.cloud_outline`, `form.textured`, `patterns.corner_holes`, `patterns.pi5_mount`, `patterns.pi5_port_cutouts`, `patterns.pi_board_outline`, `primitives.rubber_foot_recess`, `primitives.vent_slots` | yes |
 | `couch_remote_caddy` | `primitives.pocket_array`, `primitives.rubber_foot_recess` | yes |
 | `diptyque_discovery_stand` | `form.arc_band`, `form.arc_flutes`, `form.crescent`, `form.lily_pad`, `form.palmate_leaf`, `form.petal_rosette`, `form.ripple_rings`, `primitives.pocket_array`, `primitives.rubber_foot_recess`, `primitives.socket_array` | yes |
@@ -1762,4 +1763,3 @@ vase = twist(wavy_circle(35, 4, 10), height=150, angle=120)
 | `l_bracket_40` | `primitives.l_bracket` | yes |
 | `pi5_fan_case` | `fasteners.clearance_hole`, `fasteners.heat_set_boss`, `mechanisms.cantilever_latch`, `mechanisms.latch_window`, `patterns.corner_holes`, `patterns.fan_mount`, `patterns.pi5_mount`, `patterns.pi5_port_cutouts`, `patterns.pi_board_outline`, `primitives.box_lid`, `primitives.rounded_box`, `primitives.rubber_foot_recess`, `primitives.vent_slots` | yes |
 | `ribbed_vase` | `form.flutes`, `form.revolved_body`, `form.shell_open_top` | yes |
-| `vape_pen_holder` | `form.ball_chain`, `form.blob_outline`, `form.dome_chain`, `form.flutes`, `form.revolved_body`, `form.surface_studs`, `primitives.rubber_foot_recess`, `primitives.socket_array` | yes |
