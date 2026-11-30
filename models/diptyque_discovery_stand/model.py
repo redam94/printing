@@ -1,29 +1,27 @@
-"""Diptyque discovery-set stand, "le jardin": a pond, a front row of cuboids, a staggered colonnade behind.
+"""Diptyque discovery-set stand, "le jardin": bottles on rising pedestals round a pond, grouped by kind.
 
 Part: ``stand`` — one piece, seen in plan as an arc concave towards the viewer like an amphitheatre:
-a thin plate with a pond along its front, and every bottle on its own pedestal or column, all
-stepping up toward the centre (see params.py for the themes):
+a thin plate with a pond along its front, and every bottle standing on its own pedestal in a shallow
+recess that only locates it. The pedestals rise a level (STEP_RISE) at a time toward the centre, so
+the bottles themselves are lifted (see params.py for the levels and the themes):
 
-* the pond (POND_TOP high): a wavy water's edge, lily pads and a water lily (Lilyphea), a crescent
-  moon (Lunamaris), ripple rings round the pads (L'Ombre dans l'Eau), a fig leaf afloat (Philosykos);
-* the front row: the five 2 x 4 cm cuboid bottles, wide face to the viewer, on rounded rectangular
-  pedestals;
-* the back row, half a pitch off the front: the five 12 cm cylinder bottles on fluted columns (Bois
-  Corse, Tam Dao), four in the gaps between the cuboids and the crown behind the centre one, and
-  the four 1.5 ml testers on plain towers behind the other cuboids, each TESTER_REVEAL taller than
-  the cuboid in front of it;
-* the back edge: one rose petal round every column and tower (Rose Roche).
+* the two ends of the front arc, wrapping round toward the viewer: the 1.5 ml testers on low round
+  pedestals (levels 0, 1);
+* the middle of the front arc: the five 2 x 4 cm cuboids, wide face to the viewer, on rectangular
+  pedestals (levels 2, 3, 4);
+* the back row: the five 12 cm cylinders on fluted columns (Bois Corse, Tam Dao), levels 3, 4, 5
+  with the crown in the centre highest, and a rose petal behind each (Rose Roche);
+* the pond: a wavy water's edge, lily pads and a water lily (Lilyphea), a crescent moon
+  (Lunamaris), ripple rings round the pads (L'Ombre dans l'Eau), a fig leaf afloat (Philosykos).
 
-Every pocket faces the arc centre. Pedestal and column tops follow one ramp, STEP_RISE per front
-pitch toward the centre, so the crown cylinder stands highest.
-
-Print orientation: as it stands, plate on the bed, pockets open upward. Faces are vertical or
+Print orientation: as it stands, plate on the bed, recesses open upward. Faces are vertical or
 horizontal, lead-ins and the pedestal chamfers are 45 deg, the flutes are vertical grooves, and every
 relief stands on the surface below it: no supports.
 
 Assumptions: bottle sizes are the user's tape measurements (cuboids 20 x 40 x 50, cylinders 60 mm
 round x 120, testers 40 mm round x 60); the cuboids' corner radius is a guess (a sharp corner still
-fits). Six optional stick-on pads (PAD_D) go under the plate.
+fits). Recesses are shallow on purpose, sized so the rim catches a tall bottle before it can tip.
+Seven optional stick-on pads (PAD_D) go under the plate.
 """
 from math import cos, degrees, radians, sin
 
@@ -46,29 +44,23 @@ def on_arc(radius: float, angle: float, shape):
     return Pos(-radius * sin(a), radius * cos(a), 0) * Rot(0, 0, angle) * shape
 
 
-def lift(angle: float) -> float:
-    """Height of a pedestal / column top above its row's end ones: STEP_RISE per front pitch toward the centre."""
-    return P.STEP_RISE * (P.FRONT_HALF_DEG - abs(angle)) / P.FRONT_PITCH_DEG
-
-
 # --- the bottles' places --------------------------------------------------------
 
 class Kind:
-    """A bottle type: pedestal outline, pocket cutter (rim at z=0), row radius, end top height,
-    fluted or not, and the bottle's envelope standing on its pocket floor (rim at z=0)."""
+    """A bottle type: pedestal outline, recess cutter (rim at z=0), row radius, fluted or not, and
+    the bottle's envelope standing on the recess floor (rim at z=0)."""
 
-    def __init__(self, outline: Sketch, cutter: Part, radius: float, base: float, fluted: bool, bottle: Part):
-        self.outline, self.cutter, self.radius, self.base, self.fluted, self.bottle = (
-            outline, cutter, radius, base, fluted, bottle)
+    def __init__(self, outline: Sketch, cutter: Part, radius: float, fluted: bool, bottle: Part):
+        self.outline, self.cutter, self.radius, self.fluted, self.bottle = outline, cutter, radius, fluted, bottle
 
 
 class Slot:
-    """One bottle's place: its kind, its angle from +Y, and its pedestal top height."""
+    """One bottle's place: its kind, its angle from +Y, and its pedestal top at ``level``."""
 
-    def __init__(self, kind: Kind, angle: float):
-        self.kind, self.angle = kind, angle
+    def __init__(self, kind: Kind, angle: float, level: int):
+        self.kind, self.angle, self.level = kind, angle, level
         self.radius = kind.radius
-        self.top = kind.base + lift(angle)
+        self.top = P.PEDESTAL_BASE + level * P.STEP_RISE
 
 
 def kinds() -> tuple[Kind, Kind, Kind]:
@@ -76,48 +68,45 @@ def kinds() -> tuple[Kind, Kind, Kind]:
     clear = dict(clearance=P.CLEARANCE, lead_in=P.LEAD_IN)
     cube_r = min(P.CUBE_CORNER_R, P.CUBE_D / 2 * P.POCKET_R_FRAC)
     cube = Kind(RectangleRounded(*P.CUBE_PLINTH), pocket_array((P.CUBE_POCKET,), corner_r=P.CUBE_CORNER_R, **clear),
-                P.ARC_R, P.CUBE_TOP, False,
-                Pos(0, 0, -P.CUBE_POCKET[2]) * extrude(RectangleRounded(P.CUBE_W, P.CUBE_D, cube_r), amount=P.CUBE_H))
-    cyl = Kind(Circle(P.CYL_COLUMN_R), socket_array(P.CYL_D, depth=P.CYL_POCKET_DEPTH, **clear), P.R_CYL,
-               P.BACK_TOP, True, Pos(0, 0, -P.CYL_POCKET_DEPTH) * extrude(Circle(P.CYL_D / 2), amount=P.CYL_H))
-    test = Kind(Circle(P.TEST_TOWER_R), socket_array(P.TEST_D, depth=P.TEST_POCKET_DEPTH, **clear), P.R_TEST,
-                P.BACK_TOP, False, Pos(0, 0, -P.TEST_POCKET_DEPTH) * extrude(Circle(P.TEST_D / 2), amount=P.TEST_H))
+                P.ARC_R, False,
+                Pos(0, 0, -P.CUBE_RECESS) * extrude(RectangleRounded(P.CUBE_W, P.CUBE_D, cube_r), amount=P.CUBE_H))
+    cyl = Kind(Circle(P.CYL_COLUMN_R), socket_array(P.CYL_D, depth=P.CYL_RECESS, **clear), P.R_CYL, True,
+               Pos(0, 0, -P.CYL_RECESS) * extrude(Circle(P.CYL_D / 2), amount=P.CYL_H))
+    test = Kind(Circle(P.TEST_TOWER_R), socket_array(P.TEST_D, depth=P.TEST_RECESS, **clear), P.ARC_R, False,
+                Pos(0, 0, -P.TEST_RECESS) * extrude(Circle(P.TEST_D / 2), amount=P.TEST_H))
     return cube, cyl, test
 
 
 def slots() -> list[Slot]:
-    """Five cuboids on the front row; on the back row, on half pitches, a cylinder in every gap and
-    behind the centre cuboid (the crown), a tester behind every other cuboid."""
+    """Front arc: testers at both ends, cuboids between, the level counting in from each end.
+    Back row: the cylinders, from CYL_LEVEL0 at its ends up to the crown."""
     cube, cyl, test = kinds()
-    last = P.BOTTLES_PER_ROW - 1
-    out = [Slot(cube, (i - last / 2) * P.FRONT_PITCH_DEG) for i in range(P.BOTTLES_PER_ROW)]
-    for j in range(-last, last + 1):              # back row, in half pitches from the centre
-        out.append(Slot(cyl if j % 2 or j == 0 else test, j * P.FRONT_PITCH_DEG / 2))
+    mid = (P.BOTTLES_PER_ROW - 1) / 2
+    rise = [round(mid - abs(i - mid)) for i in range(P.BOTTLES_PER_ROW)]    # 0 at the row's ends, up to the centre
+    out = []
+    for side in (1, -1):
+        out += [Slot(test, side * a, P.TESTERS_PER_SIDE - 1 - i) for i, a in enumerate(P.TEST_ANGLES)]
+    out += [Slot(cube, (i - mid) * P.FRONT_PITCH_DEG, P.TESTERS_PER_SIDE + rise[i]) for i in range(P.BOTTLES_PER_ROW)]
+    out += [Slot(cyl, (i - mid) * P.CYL_PITCH_DEG, P.CYL_LEVEL0 + rise[i]) for i in range(P.BOTTLES_PER_ROW)]
     return out
-
-
-def back_row() -> list[Slot]:
-    return [s for s in slots() if s.radius != P.ARC_R]
 
 
 # --- plans ---------------------------------------------------------------------
 
 def pond_plan() -> Sketch:
     """The water; it runs back under the plate past its own corner radius."""
-    return arc_band(P.R_POND, P.R_IN + P.POND_CORNER_R + P.TIER_OVERLAP, P.FRONT_SECTOR_DEG,
+    return arc_band(P.R_POND, P.R_IN + P.POND_CORNER_R + P.TIER_OVERLAP, P.PLATE_SECTOR_DEG,
                     wave_in=P.POND_WAVE, waves_in=P.POND_WAVES, corner_r=P.POND_CORNER_R)
 
 
-def petal_r(s: Slot) -> float:
-    return P.CYL_PETAL_R if s.kind.fluted else P.TEST_PETAL_R
-
-
 def plate_plan() -> Sketch:
-    """The shore: a band behind the pond out past the cuboids, and over the back row a band to
-    R_BACK_EDGE scalloped by a rose petal round every column and tower."""
-    front = arc_band(P.R_IN, P.R_FRONT_OUT, P.FRONT_SECTOR_DEG, corner_r=P.CORNER_R)
-    back = arc_band(P.R_FRONT_OUT - P.CORNER_R - P.TIER_OVERLAP, P.R_BACK_EDGE, 2 * P.FRONT_HALF_DEG)
-    petals = Sketch() + [on_arc(s.radius, s.angle, Circle(petal_r(s))) for s in back_row()]
+    """The shore: a band behind the pond along the whole front arc, and behind its middle a band
+    out to R_OUT for the cylinders, scalloped by a rose petal behind every column."""
+    front = arc_band(P.R_IN, P.R_FRONT_OUT, P.PLATE_SECTOR_DEG, corner_r=P.CORNER_R)
+    back = arc_band(P.R_FRONT_OUT - P.CORNER_R - P.TIER_OVERLAP, P.R_OUT, P.BACK_SECTOR_DEG, corner_r=P.CORNER_R)
+    mid = (P.BOTTLES_PER_ROW - 1) / 2
+    petals = Sketch() + [on_arc(P.R_PETAL, (i - mid) * P.CYL_PITCH_DEG, Circle(P.PETAL_R))
+                         for i in range(P.BOTTLES_PER_ROW)]
     return smooth_corners(front + back + petals, P.PETAL_SMOOTH)
 
 
@@ -214,14 +203,14 @@ def ripples() -> Part:
 # --- feet -----------------------------------------------------------------------
 
 def pads() -> list[Part]:
-    """A pair at the pond's ends, at the plate's back corners, and under the outer cylinder columns."""
+    """A pair at the pond's ends, at the plate's back corners, and under the outer cylinder columns,
+    and one under the crown."""
     pad = Rot(180, 0, 0) * rubber_foot_recess(P.PAD_D, depth=P.PAD_DEPTH)
     out = []
     for r in (P.R_POND + P.PAD_INSET, P.R_FRONT_OUT - P.PAD_INSET):
-        end = P.FRONT_SECTOR_DEG / 2 - degrees(P.PAD_INSET / r)
+        end = P.PLATE_SECTOR_DEG / 2 - degrees(P.PAD_INSET / r)
         out += [on_arc(r, a, pad) for a in (-end, end)]
-    outer = max(s.angle for s in back_row() if s.kind.fluted)
-    return out + [on_arc(P.R_CYL, a, pad) for a in (-outer, outer)]
+    return out + [on_arc(P.R_CYL, a, pad) for a in (-P.CYL_HALF_DEG, 0, P.CYL_HALF_DEG)]
 
 
 def bottles() -> Part:

@@ -1,25 +1,22 @@
 """PARAMETERS — Diptyque discovery-set stand, "le jardin". Every dimension lives here; model.py has no literals.
 
-A thin plate bent into an arc, a pond along its front, and every bottle on its own pedestal or column,
-all stepping up toward the centre (STEP_RISE per pitch), themed on fragrances in the sets:
-  * the POND (front, lowest): Lunamaris (a crescent moon on the water), Lilyphea (lily pads and a
-    water lily), L'Ombre dans l'Eau (ripples round the pads), Philosykos (a fig leaf floating at the
-    left end), with a wavy shoreline;
-  * the FRONT ROW: the five 2 x 4 cm cuboid bottles on rounded rectangular pedestals;
-  * the BACK ROW, staggered half a pitch against the front: the five 12 cm cylinder bottles on fluted
-    columns (Bois Corse / Tam Dao wood, Diptyque's fluted glass), four of them in the gaps between
-    the cuboids and the fifth, the crown, behind the centre cuboid; and the four 1.5 ml testers on
-    plain towers behind the other cuboids, tall enough to show over them;
-  * the back edge scalloped into rose petals (Rose Roche), one behind every column and tower.
-
-Why this shape: the 12 cm cylinders stand ~70 mm above the 5 cm cuboids whatever they stand on, so
-they need no raised terrace, which was ~2/3 of the old stand's volume. Each bottle gets a column
-only as tall as its pocket needs. Staggering lets the cylinders show between the cuboids; it does
-not save depth here, because the 40 mm cuboids leave too narrow a gap behind them for a cylinder.
+A thin plate bent into an arc with a pond along its front, and every bottle standing ON its own
+pedestal, in a shallow recess that only locates it. The pedestals rise in steps toward the centre
+(STEP_RISE per level), so the bottles themselves are raised, not just the walls round them. Each
+kind of bottle keeps to its own group:
+  * the two ENDS of the front arc: the 1.5 ml testers, TESTERS_PER_SIDE a side, on the lowest
+    round pedestals (levels 0, 1 from the outside in);
+  * the middle of the front arc: the five 2 x 4 cm cuboids on rectangular pedestals (levels 2-4,
+    highest in the centre);
+  * the back row: the five 12 cm cylinders on fluted columns (Bois Corse / Tam Dao wood, Diptyque's
+    fluted glass), levels 3-5, the crown in the centre highest of all;
+  * the POND in front (Lunamaris moon, Lilyphea lily pads and water lily, L'Ombre dans l'Eau
+    ripples, a Philosykos fig leaf afloat) and a rose petal behind every column (Rose Roche).
 
 Coordinates: the arc centre is the origin, the stand is symmetric about +Y and the viewer looks
 from the -Y side (from the centre outward), +Z up, bed at z=0. Angles are from +Y, counter-clockwise
-positive, so a positive angle is on the viewer's LEFT.
+positive, so a positive angle is on the viewer's LEFT. The arc's ends wrap past 90 deg toward the
+viewer, which is where the testers sit; past 90 deg the plate gets no wider.
 """
 from math import asin, atan, cos, degrees, hypot, pi, radians, sin
 
@@ -35,27 +32,27 @@ TEST_CIRC = 40.0        # mm, 1.5 ml tester vial circumference
 TEST_D = round(TEST_CIRC / pi, 2)  # mm, tester diameter: 12.73
 TEST_H = 60.0           # mm, tester height including the cap
 BOTTLES_PER_ROW = 5     # count, cuboids and cylinders: each set is five bottles
-TESTERS = BOTTLES_PER_ROW - 1      # count, one tester behind each cuboid but the centre one (the crown's place)
+TESTERS_PER_SIDE = 2    # count, testers at each end of the front arc (3 still fits the bed)
 
-# --- pockets -----------------------------------------------------------------
-CLEARANCE = 2.0         # mm, added to the cuboid's width and depth and to each round bottle's diameter
-                        #     (1 mm a side): covers tape-measured sizes, glass drops in
-POCKET_DEPTH_FRAC = 0.28    # pocket depth as a fraction of the bottle height (cuboids, testers)
-CYL_DEPTH_FRAC = 0.22   # the 12 cm cylinders: 26 mm holds them upright (tilt < 5 deg in the 1 mm play)
-LEAD_IN = 1.2           # mm, 45 deg chamfer at each rim so a bottle finds its pocket
-WEB = 4.0               # mm, wall between neighbouring cuboid pockets (10 perimeters)
-FLOOR_T = 2.4           # mm, solid floor under the lowest pockets
-
-CUBE_POCKET = (CUBE_W, CUBE_D, round(CUBE_H * POCKET_DEPTH_FRAC, 1))   # mm, pocket_array (x, y, depth): 14
-CYL_POCKET_DEPTH = round(CYL_H * CYL_DEPTH_FRAC, 1)                    # mm, socket depth: 26.4
-TEST_POCKET_DEPTH = round(TEST_H * POCKET_DEPTH_FRAC, 1)               # mm, socket depth: 16.8
+# --- recesses: shallow, they locate the bottle, the pedestal does the raising -----
+CLEARANCE = 1.6         # mm, added to the cuboid's width and depth and to each round bottle's diameter
+                        #     (0.8 a side): fits a tape measurement ~0.5 mm over, and keeps the play small
+                        #     enough that a recess's rim catches a tall bottle before it can tip over
+CUBE_RECESS = 6.0       # mm, a 20 x 40 base stands on its own; the recess only keeps it in place
+CYL_RECESS = 12.0       # mm, 120 x 19 mm: with 1.6 mm play the rim stops it at ~8 deg, inside the ~9 deg
+                        #     at which it would tip (centre of mass at most half its height)
+TEST_RECESS = 8.0       # mm, 60 x 12.7 mm: stopped at ~11 deg, it tips at ~12
+LEAD_IN = 1.2           # mm, 45 deg chamfer at each rim so a bottle finds its recess
+WEB = 4.0               # mm, wall between neighbouring cuboid recesses (10 perimeters)
+FLOOR_T = 2.4           # mm, solid under the lowest recess
 POCKET_R_FRAC = 0.9     # ratio, pocket_array's corner clamp (corner <= 0.9 x half the short side);
-                        #     repeated here so the pedestals and fit-check envelopes match the pockets
+                        #     repeated here so the pedestals and fit-check envelopes match the recesses
+CUBE_POCKET = (CUBE_W, CUBE_D, CUBE_RECESS)            # mm, pocket_array (x, y, depth)
 
-# --- pedestals and columns ---------------------------------------------------
-# Each pocket is ringed by its pedestal: the pocket's lead-in outline grown by PLINTH_RIM. The
+# --- pedestals ------------------------------------------------------------------
+# Each recess is ringed by its pedestal: the recess's lead-in outline grown by PLINTH_RIM. The
 # cylinders' columns are fluted, so they are FLUTE_R wider to keep the rim whole between flutes.
-PLINTH_RIM = 1.6        # mm, band of pedestal showing round each pocket's lead-in (4 lines)
+PLINTH_RIM = 1.6        # mm, band of pedestal top showing round each lead-in (4 lines)
 PLINTH_GAP = 2.4        # mm, minimum gap between neighbouring pedestals / columns
 PLINTH_CHAMFER = 0.4    # mm, chamfer on each pedestal's top edge
 FLUTE_R = 1.2           # mm, column flute radius = depth
@@ -64,46 +61,48 @@ FLUTE_OVERSHOOT = 1.0   # mm, flutes run past the column top so they open cleanl
 EMBED = 0.2             # mm, raised features (pedestals, pads, moon) start this far below their surface so they fuse
 OVERSHOOT = 0.5         # mm, cutters start this far outside the face they cut, so no faces coincide
 
-_CUBE_PW, _CUBE_PD = CUBE_W + CLEARANCE, CUBE_D + CLEARANCE    # mm, cuboid pocket footprint (along, radial)
+_CUBE_PW, _CUBE_PD = CUBE_W + CLEARANCE, CUBE_D + CLEARANCE    # mm, cuboid recess footprint (along, radial)
 _GROW = LEAD_IN + PLINTH_RIM
 CUBE_PLINTH = (_CUBE_PW + 2 * _GROW, _CUBE_PD + 2 * _GROW,
                min(CUBE_CORNER_R, _CUBE_PD / 2 * POCKET_R_FRAC) + _GROW)   # mm, (along, radial, corner r)
-CYL_COLUMN_R = (CYL_D + CLEARANCE) / 2 + _GROW + FLUTE_R       # mm, fluted column radius: 14.55
-TEST_TOWER_R = (TEST_D + CLEARANCE) / 2 + _GROW                # mm, tester tower radius: 10.17
+CYL_COLUMN_R = (CYL_D + CLEARANCE) / 2 + _GROW + FLUTE_R       # mm, fluted column radius
+TEST_TOWER_R = (TEST_D + CLEARANCE) / 2 + _GROW                # mm, tester pedestal radius
 _N_FLUTES = round(2 * pi * CYL_COLUMN_R / FLUTE_PITCH)        # count, flutes round a column
 FLUTE_ARC_DEG = 360 * (_N_FLUTES - 0.5) / _N_FLUTES           # deg, arc_flutes span giving _N_FLUTES evenly round
 COLUMN_FLUTE_PITCH = 2 * pi * CYL_COLUMN_R / _N_FLUTES        # mm, FLUTE_PITCH adjusted to close the circle
 
-# --- heights -----------------------------------------------------------------
-# Every pedestal / column top follows one ramp: STEP_RISE higher per FRONT pitch toward the centre,
-# so the end cuboids are lowest, the centre cuboid 2 x STEP_RISE up, and the back row (on half
-# pitches) rises STEP_RISE / 2 per bottle to the crown.
-STEP_RISE = 6.0         # mm, per pitch toward the centre
+# --- levels -----------------------------------------------------------------------
+# Pedestal top = PEDESTAL_BASE + level x STEP_RISE. Along the front arc the level counts positions
+# in from the end (testers 0, 1, then cuboids 2, 3, 4 at the centre); the back row starts one level
+# above the end cuboids and rises to the crown (3, 4, 5).
 PLATE_T = 7.0           # mm, the plate everything stands on (the shore)
-POND_TOP = 4.0          # mm, the water surface: top of the pond along the front
-CUBE_TOP = FLOOR_T + CUBE_POCKET[2]                    # mm, end cuboids' pedestal top: their floors sit FLOOR_T up
-TESTER_REVEAL = 25.0    # mm, how much of each tester stands above the cuboid in front of it
-BACK_TOP = CUBE_TOP - CUBE_POCKET[2] + CUBE_H + TESTER_REVEAL - (TEST_H - TEST_POCKET_DEPTH)  # mm, end testers' tower top
-if BACK_TOP + STEP_RISE / 2 - CYL_POCKET_DEPTH < FLOOR_T:
-    raise ValueError("the outer cylinders' sockets would break through the bed: raise TESTER_REVEAL")
+POND_TOP = 4.0          # mm, the water surface along the front
+STEP_RISE = 6.0         # mm, per level
+PEDESTAL_BASE = PLATE_T + STEP_RISE                    # mm, the outer testers' pedestal top: one step up off the plate
+CYL_LEVEL0 = TESTERS_PER_SIDE + 1                      # level of the back row's end cylinders
+if PEDESTAL_BASE - max(TEST_RECESS, CUBE_RECESS) < FLOOR_T:
+    raise ValueError("a recess would break through the bed: raise PEDESTAL_BASE")
 
 # --- the arc -----------------------------------------------------------------
-ARC_R = 110.0           # mm, radius of the cuboid row's pocket centres. Smaller = tighter arc
-FRONT_LIP = 6.0         # mm, cuboid pocket to the plate's front edge (the shore)
-END_WALL = 4.0          # mm, flat past the outermost pedestal, at each end and behind the wings
-BACK_WALL = 3.0         # mm, column / tower to the start of the back edge's fillet (the petal's rim)
+ARC_R = 110.0           # mm, radius of the front arc's recess centres (cuboids and testers)
+CYL_PITCH = 34.0        # mm, centre to centre of the cylinder columns (>= 2 columns' radius + PLINTH_GAP)
+FRONT_LIP = 6.0         # mm, cuboid recess to the plate's front edge (the shore)
+END_WALL = 4.0          # mm, flat past the outermost pedestal, at each end and behind the front arc
+BACK_WALL = 3.0         # mm, column to the start of the back edge's fillet
 EDGE_R = 2.5            # mm, fillet on the plate's top edge
-CORNER_R = 4.0          # mm, plan-view radius on the plate's end corners
+CORNER_R = 4.0          # mm, plan-view radius on the plate's corners
 BED_CHAMFER = 0.4       # mm, elephant-foot chamfer round the bed edge
 TIER_OVERLAP = 1.0      # mm, how far one plan runs under the next, past its corner radius, so hidden corners stay buried
 
 R_IN = ARC_R - _CUBE_PD / 2 - FRONT_LIP                # mm, the shore: the plate's front edge
-_CUBE_BACK = ARC_R + CUBE_PLINTH[1] / 2                # mm, pedestals' back face
-R_FRONT_OUT = _CUBE_BACK + END_WALL + EDGE_R           # mm, the plate's back edge past the back row (the wings)
+_CUBE_BACK = ARC_R + CUBE_PLINTH[1] / 2                # mm, cuboid pedestals' back face
+R_FRONT_OUT = _CUBE_BACK + END_WALL + EDGE_R           # mm, the plate's back edge along the front arc
 R_CYL = _CUBE_BACK + PLINTH_GAP + CYL_COLUMN_R         # mm, cylinder columns' centres
-R_TEST = _CUBE_BACK + PLINTH_GAP + TEST_TOWER_R        # mm, tester towers' centres
+R_OUT = R_CYL + CYL_COLUMN_R + BACK_WALL + EDGE_R      # mm, back edge between the petals
 if ARC_R - CUBE_PLINTH[1] / 2 < R_IN + EDGE_R:
     raise ValueError("a pedestal overhangs the shore: raise FRONT_LIP or shrink PLINTH_RIM")
+if CYL_PITCH < 2 * CYL_COLUMN_R + PLINTH_GAP:
+    raise ValueError("CYL_PITCH leaves less than PLINTH_GAP between columns")
 
 
 def _pitch_for(width: float, radius: float) -> float:
@@ -116,53 +115,54 @@ def _half_deg(half_w: float, r_inner: float) -> float:
     return degrees(atan(half_w / r_inner))
 
 
-# Cuboid pitch: WEB between pockets at their crowded inner edge, and PLINTH_GAP between pedestals at
-# their inner corners (rectangles on an arc converge toward the centre).
-_CUBE_IN = ARC_R - CUBE_PLINTH[1] / 2                  # mm, pedestals' inner face
-FRONT_PITCH_DEG = round(max(
-    _pitch_for(_CUBE_PW + WEB, ARC_R - _CUBE_PD / 2 - LEAD_IN),
-    2 * _half_deg(CUBE_PLINTH[0] / 2, _CUBE_IN) + degrees(PLINTH_GAP / _CUBE_IN)), 2)
-FRONT_HALF_DEG = (BOTTLES_PER_ROW - 1) / 2 * FRONT_PITCH_DEG   # deg, outermost cuboid centre (and tester)
-FRONT_SECTOR_DEG = round(2 * (FRONT_HALF_DEG + _half_deg(CUBE_PLINTH[0] / 2, _CUBE_IN)
-                              + degrees(END_WALL / R_IN)), 2)       # deg, the plate and the pond
-
-
 def _gap_to_pedestal(r: float, a: float, radius: float) -> float:
-    """mm from a disc of ``radius`` at (r, a deg) to the cuboid pedestal at angle 0 (rounded corners ignored)."""
+    """mm from a disc of ``radius`` at (r, a deg) to a cuboid pedestal at angle 0 (rounded corners ignored)."""
     x, y = abs(r * sin(radians(a))), r * cos(radians(a)) - ARC_R
     dx, dy = max(x - CUBE_PLINTH[0] / 2, 0.0), max(abs(y) - CUBE_PLINTH[1] / 2, 0.0)
     return hypot(dx, dy) - radius
 
 
-# The staggered columns, half a pitch off the cuboids, must clear the pedestals either side, and
-# neighbouring back-row discs must clear each other.
-if min(_gap_to_pedestal(R_CYL, FRONT_PITCH_DEG / 2, CYL_COLUMN_R),
-       _gap_to_pedestal(R_TEST, 0.0, TEST_TOWER_R)) < PLINTH_GAP - 1e-6:
-    raise ValueError("a back-row column crowds a cuboid pedestal: raise PLINTH_GAP or ARC_R")
-_HALF_STEP = radians(FRONT_PITCH_DEG / 2)
-if hypot(R_CYL - R_TEST, 2 * R_TEST * sin(_HALF_STEP / 2)) < CYL_COLUMN_R + TEST_TOWER_R + PLINTH_GAP:
-    raise ValueError("a cylinder column crowds a tester tower")
+# Cuboid pitch: WEB between recesses at their crowded inner edge, and PLINTH_GAP between pedestals at
+# their inner corners (rectangles on an arc converge toward the centre).
+_CUBE_IN = ARC_R - CUBE_PLINTH[1] / 2                  # mm, pedestals' inner face
+FRONT_PITCH_DEG = round(max(
+    _pitch_for(_CUBE_PW + WEB, ARC_R - _CUBE_PD / 2 - LEAD_IN),
+    2 * _half_deg(CUBE_PLINTH[0] / 2, _CUBE_IN) + degrees(PLINTH_GAP / _CUBE_IN)), 2)
+CUBE_HALF_DEG = (BOTTLES_PER_ROW - 1) / 2 * FRONT_PITCH_DEG    # deg, outermost cuboid centre
+
+# Testers: the first one clear of the end cuboid's pedestal by PLINTH_GAP, the rest at their own pitch.
+_lo, _hi = 0.0, 90.0
+for _ in range(60):                                    # bisect the angle past the end cuboid
+    _mid = (_lo + _hi) / 2
+    _lo, _hi = (_lo, _mid) if _gap_to_pedestal(ARC_R, _mid, TEST_TOWER_R) >= PLINTH_GAP else (_mid, _hi)
+TEST_PITCH_DEG = round(_pitch_for(2 * TEST_TOWER_R + PLINTH_GAP, ARC_R), 2)
+TEST_ANGLES = tuple(round(CUBE_HALF_DEG + _hi, 2) + i * TEST_PITCH_DEG for i in range(TESTERS_PER_SIDE))  # deg, left side
+PLATE_SECTOR_DEG = round(2 * (TEST_ANGLES[-1] + degrees(asin(TEST_TOWER_R / ARC_R) + END_WALL / R_IN)), 2)  # deg
+
+CYL_PITCH_DEG = round(_pitch_for(CYL_PITCH, R_CYL), 2)
+CYL_HALF_DEG = (BOTTLES_PER_ROW - 1) / 2 * CYL_PITCH_DEG       # deg, outermost cylinder centre
 
 # --- the back edge: rose petals ----------------------------------------------
-# A disc round every column and tower, at least BACK_WALL + EDGE_R wider than it, on a band out to
-# R_BACK_EDGE. Neighbouring petals must overlap: where two only touch, the band's edge shows between
-# them as a sub-millimetre flat and the top fillet fails on it. So the cylinder petals grow until
-# they overlap their tester neighbours by PETAL_OVERLAP, and the band ends through the middle of
-# that overlap, where it never shows. (The tester petals stay tight: the end ones set the width.)
-PETAL_OVERLAP = 3.0     # mm, cylinder petal into tester petal, along the line between their centres
-PETAL_SMOOTH = 4.0      # mm, radius in the notch between petals
-TEST_PETAL_R = TEST_TOWER_R + BACK_WALL + EDGE_R       # mm
-_CX, _CY = R_CYL * sin(_HALF_STEP), R_CYL * cos(_HALF_STEP)            # a gap cylinder (at half a pitch) ...
-_TX, _TY = R_TEST * sin(2 * _HALF_STEP), R_TEST * cos(2 * _HALF_STEP)  # ... and the tester beside it
-_D_CT = hypot(_TX - _CX, _TY - _CY)                    # mm, between their centres
-CYL_PETAL_R = max(CYL_COLUMN_R + BACK_WALL + EDGE_R, _D_CT - TEST_PETAL_R + PETAL_OVERLAP)   # mm
-_A = (_D_CT ** 2 + CYL_PETAL_R ** 2 - TEST_PETAL_R ** 2) / (2 * _D_CT)   # mm, cylinder centre to the overlap's chord
-R_BACK_EDGE = hypot(_CX + (_TX - _CX) * _A / _D_CT, _CY + (_TY - _CY) * _A / _D_CT)   # mm, through that chord's middle
+# One petal behind each column, all one size, overlapping so the notch between two sits PETAL_NOTCH
+# outside R_OUT: the band's plain arc never shows between petals (where it did as a sub-mm flat,
+# the top fillet failed on it).
+PETAL_REACH = 10.0      # mm, how far each petal's tip stands proud of R_OUT
+PETAL_NOTCH = 1.0       # mm, the notch between two petals sits this far outside R_OUT
+PETAL_SMOOTH = 4.0      # mm, radius in the notch between petals, and where the back meets the front arc
+# Petal radius from tip radius T, notch radius N and half the pitch: the notch is where neighbouring
+# circles of radius r, centred at T - r, cross on the bisector.
+_T, _N = R_OUT + PETAL_REACH, R_OUT + PETAL_NOTCH
+_K = cos(radians(CYL_PITCH_DEG / 2))
+PETAL_R = round((_N ** 2 + _T ** 2 - 2 * _N * _K * _T) / (2 * (_T - _N * _K)), 2)   # mm
+R_PETAL = _T - PETAL_R                                 # mm, petal centres
+BACK_SECTOR_DEG = round(2 * (CYL_HALF_DEG + max(
+    degrees(asin(CYL_COLUMN_R / R_CYL) + (END_WALL + CORNER_R) / R_CYL),
+    degrees(asin(PETAL_R / R_PETAL) + (CORNER_R + PETAL_SMOOTH) / R_OUT))), 2)   # deg, the back band
 
 # --- the pond: water, moon, lilies and a fig leaf ----------------------------------
 POND_W = 22.0           # mm, mean radial width of the pond in front of the shore
 POND_WAVE = 1.6         # mm, amplitude of the wavy water's edge
-POND_WAVES = 6          # count, waves along the water's edge
+POND_WAVES = 8          # count, waves along the water's edge (it now runs the whole arc, testers too)
 POND_CORNER_R = 8.0     # mm, plan radius on the pond's end corners
 POND_EDGE_R = 1.5       # mm, fillet on the pond's top edge
 R_POND = R_IN - POND_W                                 # mm, mean radius of the water's edge
@@ -188,10 +188,10 @@ LILY_FLOWER_LAYER = 1.2  # mm, each ring stands this much above the one below (t
 MOON = (0.0, 0.0, 6.5, 120.0)
 MOON_H = 0.8            # mm, relief height above the water
 
-# The fig leaf floating at the pond's left end (Philosykos; it was on the old back terrace's end
-# faces, which the plate no longer has): (angle deg, radial offset mm, length mm, rotation deg).
-# A plain silhouette, no veins: five veins meeting at a hub read as a maple leaf.
-FIG = (FRONT_PITCH_DEG * 2.15, 0.0, 12.0, 75.0)
+# The fig leaf floating at the pond's left end, in front of the testers (Philosykos):
+# (angle deg, radial offset mm, length mm, rotation deg). A plain silhouette, no veins: five veins
+# meeting at a hub read as a maple leaf.
+FIG = (TEST_ANGLES[0], 0.0, 12.0, 75.0)
 FIG_H = 0.8             # mm, relief height above the water
 
 # Ripples spreading from the pads (L'Ombre dans l'Eau): rings around these pads, clipped to the water.
